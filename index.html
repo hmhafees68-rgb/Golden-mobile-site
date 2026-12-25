@@ -3,444 +3,300 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="google" content="notranslate" />
-  <title>GOLDEN MOBILE & T-MOBILE | Repairs & Wholesale Spare Parts</title>
+  <title>AHK GOLDEN MOBILE & T-MOBILE | Sri Lanka</title>
   <style>
     :root {
-      --bg: #0b1120;
-      --card: #131c31;
-      --gold: #f59e0b;
-      --gold-light: #fbbf24;
-      --green: #22c55e;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --border: #1e293b;
+      --bg: #0b0d12;
+      --card: #141821;
+      --muted: #9aa4b2;
+      --text: #f3f6fa;
+      --gold: #f5b700;
+      --green: #16a34a;
+      --border: #252c3a;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Tamil", "Noto Sans Sinhala", sans-serif;
+      font-family: system-ui, -apple-system, "Noto Sans Tamil", "Noto Sans Sinhala", sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.5;
     }
-    a { text-decoration: none; color: inherit; }
-    .container { max-width: 1100px; margin: 0 auto; padding: 0 18px; }
-
+    .container { max-width: 980px; margin: 0 auto; padding: 16px; }
     header {
-      position: sticky; top: 0; z-index: 100;
-      background: rgba(11, 17, 32, 0.96);
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(11,13,18,0.95);
       border-bottom: 1px solid var(--border);
       backdrop-filter: blur(8px);
     }
-    .nav {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 12px 0; gap: 10px; flex-wrap: wrap;
-    }
-    .logo { font-size: 1.05rem; font-weight: 800; color: var(--gold); }
-    .logo span { color: var(--text); font-weight: 600; }
-    .nav-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-
-    .lang-switch {
-      display: inline-flex; background: var(--card);
-      border: 1px solid var(--border); border-radius: 8px; padding: 2px;
-    }
+    .nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand { font-weight: 800; font-size: 16px; letter-spacing: 0.4px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .lang-group { display: flex; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
     .lang-btn {
-      background: transparent; color: var(--muted); border: none;
-      padding: 6px 10px; border-radius: 6px; font-size: 0.82rem;
-      font-weight: 600; cursor: pointer;
+      background: transparent; color: var(--text); border: 0;
+      padding: 7px 11px; font-size: 13px; font-weight: 700; cursor: pointer;
     }
-    .lang-btn.active { background: var(--gold); color: #0b1120; font-weight: 700; }
+    .lang-btn.active { background: var(--gold); color: #111; }
+    .btn {
+      display: inline-block; text-decoration: none; border: 0; cursor: pointer;
+      border-radius: 10px; padding: 9px 14px; font-weight: 700; font-size: 14px;
+    }
+    .btn-wa { background: var(--green); color: #fff; }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-dark { background: var(--card); color: var(--text); border: 1px solid var(--border); }
 
-    .btn-wa {
-      background: var(--green); color: #052e16; font-weight: 700;
-      padding: 8px 14px; border-radius: 8px; font-size: 0.86rem;
-      display: inline-flex; align-items: center; gap: 6px;
-    }
-
-    .hero {
-      padding: 56px 0 38px; text-align: center;
-      background: radial-gradient(circle at top, rgba(245, 158, 11, 0.14), transparent 65%);
-    }
+    .hero { padding: 34px 0 22px; text-align: center; }
     .badge {
-      display: inline-block; background: rgba(245, 158, 11, 0.15);
-      color: var(--gold-light); padding: 6px 14px; border-radius: 99px;
-      font-size: 0.82rem; font-weight: 600; margin-bottom: 16px;
-      border: 1px solid rgba(245, 158, 11, 0.35);
+      display: inline-block; background: rgba(245,183,0,0.14); color: var(--gold);
+      border: 1px solid rgba(245,183,0,0.35); padding: 5px 12px; border-radius: 999px;
+      font-size: 13px; margin-bottom: 14px;
     }
-    .hero h1 { font-size: 1.95rem; line-height: 1.3; margin-bottom: 14px; }
-    .hero h1 span { color: var(--gold); }
-    .hero p { color: var(--muted); max-width: 660px; margin: 0 auto 24px; font-size: 0.98rem; }
-    .hero-btns { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
-    .btn-gold {
-      background: var(--gold); color: #0b1120; font-weight: 700;
-      padding: 12px 20px; border-radius: 8px; font-size: 0.94rem;
-    }
-    .btn-outline {
-      border: 1px solid var(--border); color: var(--text); font-weight: 600;
-      padding: 12px 20px; border-radius: 8px; font-size: 0.94rem; background: var(--card);
-    }
-    .trust-bar {
-      display: flex; justify-content: center; flex-wrap: wrap; gap: 14px;
-      margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--border);
-      font-size: 0.84rem; color: var(--muted);
-    }
+    h1 { font-size: 30px; margin-bottom: 10px; }
+    .sub { color: var(--muted); max-width: 680px; margin: 0 auto 18px; }
+    .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 
-    section { padding: 44px 0; }
-    .sec-title { text-align: center; margin-bottom: 26px; }
-    .sec-title h2 { font-size: 1.5rem; color: var(--gold); margin-bottom: 6px; }
-    .sec-title p { color: var(--muted); font-size: 0.93rem; }
+    .section { padding: 20px 0; }
+    .section h2 { font-size: 22px; margin-bottom: 12px; }
+    .search-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .search-input {
+      flex: 1 1 240px; padding: 11px 13px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 15px;
+    }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .flt-btn {
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      padding: 7px 12px; border-radius: 999px; cursor: pointer; font-size: 13px;
+    }
+    .flt-btn.active { background: var(--gold); color: #111; border-color: var(--gold); font-weight: 700; }
 
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
     .card {
       background: var(--card); border: 1px solid var(--border);
-      border-radius: 12px; padding: 20px;
+      border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 8px;
     }
-    .card h3 { font-size: 1.08rem; margin-bottom: 8px; }
-    .card p { font-size: 0.9rem; color: var(--muted); }
-    .icon { font-size: 1.7rem; margin-bottom: 8px; display: block; }
-
-    .search-wrap { max-width: 540px; margin: 0 auto 16px; }
-    .search-input {
-      width: 100%; padding: 12px 14px; border-radius: 10px;
-      border: 1px solid var(--gold); background: var(--card); color: var(--text);
-      font-size: 0.95rem; outline: none;
-    }
-    .search-input::placeholder { color: var(--muted); }
-    .filter-bar { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
-    .filter-btn {
-      background: var(--card); color: var(--muted); border: 1px solid var(--border);
-      padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 0.86rem;
-    }
-    .filter-btn.active { background: var(--gold); color: #0b1120; font-weight: 700; border-color: var(--gold); }
-    .product-card { display: flex; flex-direction: column; justify-content: space-between; }
-    .tag {
-      display: inline-block; font-size: 0.72rem; font-weight: 700;
-      padding: 3px 8px; border-radius: 6px; margin-bottom: 10px;
-      background: rgba(34, 197, 94, 0.15); color: var(--green); width: fit-content;
-    }
-    .price-note { color: var(--gold-light); font-weight: 700; font-size: 0.9rem; margin: 12px 0; }
-    .empty-msg {
-      display: none; text-align: center; color: var(--muted);
-      background: var(--card); border: 1px dashed var(--border);
-      border-radius: 12px; padding: 24px; margin-top: 12px;
-    }
+    .tag { font-size: 12px; color: var(--gold); font-weight: 700; }
+    .price { color: var(--muted); font-size: 13px; }
 
     .form-box {
-      max-width: 560px; margin: 0 auto; background: var(--card);
-      border: 1px solid var(--border); border-radius: 14px; padding: 24px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px; display: grid; gap: 10px;
     }
-    .form-group { margin-bottom: 14px; }
-    label { display: block; font-size: 0.85rem; margin-bottom: 6px; color: var(--muted); }
-    input, select {
-      width: 100%; padding: 10px 12px; border-radius: 8px;
-      border: 1px solid var(--border); background: var(--bg); color: var(--text);
-      font-size: 0.92rem;
+    .field {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 14px;
     }
-
     footer {
-      border-top: 1px solid var(--border); padding: 32px 0 22px;
-      background: #070b14; text-align: center; color: var(--muted); font-size: 0.88rem;
-    }
-    .social-links { margin: 12px 0; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
-    .social-links a {
-      padding: 8px 14px; border-radius: 8px; background: var(--card);
-      border: 1px solid var(--border); color: var(--text); font-weight: 600;
-    }
-
-    @media (max-width: 640px) {
-      .hero h1 { font-size: 1.5rem; }
+      margin-top: 26px; border-top: 1px solid var(--border);
+      padding: 20px 0 34px; color: var(--muted); font-size: 14px;
     }
   </style>
 </head>
 <body>
-
   <header>
     <div class="container nav">
-      <div class="logo">GOLDEN MOBILE <span>| T-MOBILE</span></div>
-      <div class="nav-right">
-        <div class="lang-switch" aria-label="Language Switcher">
-          <button type="button" class="lang-btn active" data-lang="ta" onclick="setLang('ta', this)">தமிழ்</button>
-          <button type="button" class="lang-btn" data-lang="si" onclick="setLang('si', this)">සිංහල</button>
-          <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en', this)">English</button>
+      <div class="brand">AHK GOLDEN MOBILE | T-MOBILE</div>
+      <div class="controls">
+        <div class="lang-group" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="ta">தமிழ்</button>
+          <button type="button" class="lang-btn" data-lang="si">සිංහල</button>
+          <button type="button" class="lang-btn" data-lang="en">English</button>
         </div>
-        <a class="btn-wa" id="navWaBtn" href="https://wa.me/94778307307?s=t" target="_blank" rel="noopener">WhatsApp Order</a>
+        <a class="btn btn-wa" href="https://wa.me/94778307307?s=t" target="_blank" rel="noopener" data-i18n="navWa">WhatsApp Order</a>
       </div>
     </div>
   </header>
 
-  <section class="hero">
-    <div class="container">
-      <div class="badge">Colombo-11 (Pettah) &amp; T/Thoppur</div>
-      <h1 id="heroTitle">வேகமான <span>மொபைல் ரிப்பேர்</span> &amp; நேரடி <span>ஹோல்சேல் ஸ்பேர் பார்ட்ஸ்</span></h1>
-      <p id="heroSub">அனைத்து வகை மொபைல் LCD/OLED டிஸ்ப்ளேக்கள், பேட்டரிகள் மற்றும் அக்சஸரீஸ்களுக்கான நம்பகமான இடம். சில்லறை மற்றும் மொத்த விலை ஆர்டர்களுக்கு WhatsApp மூலம் தொடர்பு கொள்ளவும்.</p>
-      <div class="hero-btns">
-        <a class="btn-gold" id="btnRepair" href="#repair">🔧 ரிப்பேர் எஸ்டிமேட் கேட்க</a>
-        <a class="btn-outline" id="btnCatalog" href="#catalog">📦 ஸ்பேர் பார்ட்ஸ் பார்க்க</a>
+  <main class="container">
+    <section class="hero">
+      <div class="badge" data-i18n="badge">Colombo-11 (Pettah) &amp; T/Thoppur</div>
+      <h1 data-i18n="heroTitle">வேகமான மொபைல் ரிப்பேர் &amp; நேரடி ஹோல்சேல் ஸ்பேர் பார்ட்ஸ்</h1>
+      <p class="sub" data-i18n="heroSub">LCD/OLED டிஸ்ப்ளேக்கள், பேட்டரிகள் மற்றும் அக்சசரீஸ்களுக்கான நம்பகமான இடம். சில்லறை மற்றும் மொத்த விலை ஆர்டர்களுக்கு WhatsApp மூலம் தொடர்பு கொள்ளவும்.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="#repair" data-i18n="btnRepair">ரிப்பேர் எஸ்டிமேட் கேட்க</a>
+        <a class="btn btn-dark" href="#catalog" data-i18n="btnCatalog">ஸ்பேர் பார்ட்ஸ் பார்க்க</a>
       </div>
-      <div class="trust-bar">
-        <span id="trust1">✅ Quality Tested Displays</span>
-        <span id="trust2">⚡ Same-Day Repair</span>
-        <span id="trust3">🚚 Islandwide Wholesale</span>
-        <span id="trust4">💳 Koko &amp; Card Accepted</span>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="services">
-    <div class="container">
-      <div class="sec-title">
-        <h2 id="srvTitle">எங்கள் முக்கியச் சேவைகள்</h2>
-        <p id="srvSub">சில்லறை வாடிக்கையாளர்கள் &amp; மொபைல் டெக்னீஷியன்களுக்கான சேவை</p>
+    <section class="section" id="catalog">
+      <h2 data-i18n="catTitle">ஸ்பேர் பார்ட்ஸ் &amp; மாடல் தேடல்</h2>
+      <div class="search-row">
+        <input id="searchInput" class="search-input" type="search" placeholder="மாடல் தேடுங்கள் (எ.கா. iPhone 13, A54, Redmi)..." />
       </div>
-      <div class="grid-3">
-        <div class="card">
-          <span class="icon">📱</span>
-          <h3 id="srv1Title">Display &amp; Screen Replacement</h3>
-          <p id="srv1Desc">அனைத்து மாடல்களுக்கும் ஒரிஜினல் தரத்திலான LCD / OLED டிஸ்ப்ளே மாற்றம்.</p>
-        </div>
-        <div class="card">
-          <span class="icon">🔋</span>
-          <h3 id="srv2Title">Battery &amp; Accessories</h3>
-          <p id="srv2Desc">பேட்டரிகள், டெம்பர்டு கிளாஸ், பேக் கவர்கள், சார்ஜர்கள் மற்றும் இயர்பட்ஸ்.</p>
-        </div>
-        <div class="card">
-          <span class="icon">📦</span>
-          <h3 id="srv3Title">Wholesale Supply (B2B)</h3>
-          <p id="srv3Desc">கடைக்காரர்கள் மற்றும் டெக்னீஷியன்களுக்கு நேரடி மொத்த விலை சப்ளை.</p>
-        </div>
+      <div class="filters">
+        <button type="button" class="flt-btn active" data-cat="all" data-i18n="fltAll">அனைத்தும்</button>
+        <button type="button" class="flt-btn" data-cat="display" data-i18n="fltDisp">Displays</button>
+        <button type="button" class="flt-btn" data-cat="battery" data-i18n="fltBat">Batteries</button>
+        <button type="button" class="flt-btn" data-cat="acc" data-i18n="fltAcc">Accessories</button>
       </div>
-    </div>
-  </section>
+      <div class="grid" id="catalogGrid"></div>
+    </section>
 
-  <section id="catalog">
-    <div class="container">
-      <div class="sec-title">
-        <h2 id="catTitle">ஸ்பேர் பார்ட்ஸ் &amp; அக்சஸரீஸ்</h2>
-        <p id="catSub">மாடலைத் தேடி (Search) அல்லது வகையைத் தொட்டு WhatsApp-ல் விலை கேளுங்கள்</p>
-      </div>
+    <section class="section" id="repair">
+      <h2 data-i18n="repTitle">விரைவான ரிப்பேர் எஸ்டிமேட்</h2>
+      <form class="form-box" id="quoteForm">
+        <input class="field" id="custName" type="text" required placeholder="உங்கள் பெயர் / Name" />
+        <input class="field" id="phoneModel" type="text" required placeholder="போன் மாடல் (எ.கா. Samsung A54)" />
+        <input class="field" id="issueText" type="text" required placeholder="பிரச்சனை (LCD / Battery / Charging)" />
+        <button class="btn btn-gold" type="submit" data-i18n="btnQuote">WhatsApp-ல் விலை கேட்க</button>
+      </form>
+    </section>
 
-      <div class="search-wrap">
-        <input
-          type="text"
-          id="modelSearch"
-          class="search-input"
-          placeholder="மாடல் தேடுங்கள் (e.g. iPhone 13 Pro, Samsung A54, Redmi Note 12)"
-          oninput="applyCatalogFilters()"
-        />
-      </div>
-
-      <div class="filter-bar">
-        <button type="button" class="filter-btn active" id="fltAll" onclick="setCategory('all', this)">அனைத்தும்</button>
-        <button type="button" class="filter-btn" id="fltDisp" onclick="setCategory('display', this)">Displays</button>
-        <button type="button" class="filter-btn" id="fltBat" onclick="setCategory('battery', this)">Batteries</button>
-        <button type="button" class="filter-btn" id="fltAcc" onclick="setCategory('accessories', this)">Accessories</button>
-      </div>
-
-      <div class="grid-3" id="productGrid"></div>
-      <div class="empty-msg" id="emptyMsg">
-        <span id="emptyText">இந்த மாடல் பட்டியலில் இல்லை. நேரடியாக WhatsApp-ல் கேளுங்கள் —</span>
-        <a href="https://wa.me/94778307307?s=t" target="_blank" rel="noopener" style="color:var(--green);font-weight:700;">0778307307</a>
-      </div>
-    </div>
-  </section>
-
-  <section id="repair">
-    <div class="container">
-      <div class="sec-title">
-        <h2 id="repTitle">விரைவான ரிப்பேர் எஸ்டிமேட்</h2>
-        <p id="repSub">விவரங்களை நிரப்பி நேரடியாக WhatsApp-ல் விலை கேளுங்கள்</p>
-      </div>
-      <div class="form-box">
-        <div class="form-group">
-          <label id="lblName" for="custName">உங்கள் பெயர்</label>
-          <input type="text" id="custName" placeholder="Name" />
-        </div>
-        <div class="form-group">
-          <label id="lblModel" for="phoneModel">போன் மாடல்</label>
-          <input type="text" id="phoneModel" placeholder="e.g. iPhone 13 Pro, Samsung A54" />
-        </div>
-        <div class="form-group">
-          <label id="lblIssue" for="issueType">பிரச்சனை / தேவை</label>
-          <select id="issueType">
-            <option value="Display Replacement">Display Replacement</option>
-            <option value="Battery Replacement">Battery Replacement</option>
-            <option value="Accessories Order">Accessories Order</option>
-            <option value="Wholesale Spare Parts">Wholesale Spare Parts</option>
-          </select>
-        </div>
-        <button type="button" class="btn-wa" id="btnQuote" style="width:100%;justify-content:center;border:none;padding:12px;font-size:1rem;cursor:pointer;" onclick="sendWhatsAppQuote()">
-          Send Quote on WhatsApp
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <section id="branches">
-    <div class="container">
-      <div class="sec-title">
-        <h2 id="brTitle">எங்கள் கிளைகள்</h2>
-      </div>
-      <div class="grid-3">
-        <div class="card">
-          <h3>GOLDEN MOBILE</h3>
-          <p id="br1Addr">Pettah, Colombo-11, Sri Lanka</p>
-          <p style="margin-top:8px;color:var(--gold-light);font-weight:600;">📞 0778307307</p>
-        </div>
-        <div class="card">
-          <h3>T-MOBILE</h3>
-          <p id="br2Addr">T/Thoppur, Sri Lanka</p>
-          <p style="margin-top:8px;color:var(--gold-light);font-weight:600;">📞 0778307307</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <div class="container">
-      <div class="social-links">
-        <a href="https://wa.me/94778307307?s=t" target="_blank" rel="noopener">WhatsApp: 0778307307</a>
-        <a href="https://www.facebook.com/share/1ANkJGhget/" target="_blank" rel="noopener">Facebook Page</a>
-      </div>
-      <p>© 2026 GOLDEN MOBILE &amp; T-MOBILE. All Rights Reserved.</p>
-    </div>
-  </footer>
+    <footer>
+      <p><strong data-i18n="br1Title">AHK GOLDEN MOBILE:</strong> <span data-i18n="br1Addr">1st Cross Street, Pettah, Colombo-11, Sri Lanka</span></p>
+      <p><strong data-i18n="br2Title">T-MOBILE:</strong> <span data-i18n="br2Addr">Bodhiraja Mawatha, Pettah / Main Street, T/Thoppur, Sri Lanka</span></p>
+      <p style="margin-top:8px;">WhatsApp: 0778307307</p>
+    </footer>
+  </main>
 
   <script>
-    const catalog = [
-      {
-        name: "iPhone 13 Pro OLED Display (OEM / Service Pack)",
-        cat: "display",
-        desc: "True Tone support, tested LCD/OLED replacement for wholesale & retail."
-      },
-      {
-        name: "Samsung Galaxy A54 LCD Display",
-        cat: "display",
-        desc: "High-brightness replacement screen with smooth touch response."
-      },
-      {
-        name: "Redmi Note 12 LCD / AMOLED Display",
-        cat: "display",
-        desc: "Available in OEM and copy grades for Pettah & Thoppur pickup."
-      },
-      {
-        name: "iPhone 13 Pro / 12 Battery",
-        cat: "battery",
-        desc: "Tested high-cycle replacement battery with protection IC."
-      },
-      {
-        name: "Samsung Galaxy A54 / Redmi Note 12 Battery",
-        cat: "battery",
-        desc: "Reliable battery stock for technicians and walk-in repairs."
-      },
-      {
-        name: "Tempered Glass, Back Covers, Chargers & Flex",
-        cat: "accessories",
-        desc: "Charging flex cables, on/off ribbons, earbuds, car chargers & covers."
+    (function () {
+      const WA_BASE = "https://wa.me/94778307307?s=t";
+      const TEXTS = {
+        ta: {
+          lang: "ta",
+          navWa: "WhatsApp ஆர்டர்",
+          badge: "Colombo-11 (Pettah) & T/Thoppur",
+          heroTitle: "வேகமான மொபைல் ரிப்பேர் & நேரடி ஹோல்சேல் ஸ்பேர் பார்ட்ஸ்",
+          heroSub: "LCD/OLED டிஸ்ப்ளேக்கள், பேட்டரிகள் மற்றும் அக்சசரீஸ்களுக்கான நம்பகமான இடம். சில்லறை மற்றும் மொத்த விலை ஆர்டர்களுக்கு WhatsApp மூலம் தொடர்பு கொள்ளவும்.",
+          btnRepair: "ரிப்பேர் எஸ்டிமேட் கேட்க",
+          btnCatalog: "ஸ்பேர் பார்ட்ஸ் பார்க்க",
+          catTitle: "ஸ்பேர் பார்ட்ஸ் & மாடல் தேடல்",
+          searchPh: "மாடல் தேடுங்கள் (எ.கா. iPhone 13, A54, Redmi)...",
+          fltAll: "அனைத்தும்", fltDisp: "Displays", fltBat: "Batteries", fltAcc: "Accessories",
+          repTitle: "விரைவான ரிப்பேர் எஸ்டிமேட்",
+          namePh: "உங்கள் பெயர்", modelPh: "போன் மாடல் (எ.கா. Samsung A54)", issuePh: "பிரச்சனை (LCD / Battery / Charging)",
+          btnQuote: "WhatsApp-ல் விலை கேட்க",
+          orderBtn: "WhatsApp-ல் ஆர்டர்",
+          rateTxt: "சமீபத்திய விலைக்கு WhatsApp செய்யவும்",
+          br1Title: "AHK GOLDEN MOBILE:", br1Addr: "1st Cross Street, Pettah, Colombo-11, Sri Lanka",
+          br2Title: "T-MOBILE:", br2Addr: "Bodhiraja Mawatha, Pettah / Main Street, T/Thoppur, Sri Lanka"
+        },
+        si: {
+          lang: "si",
+          navWa: "WhatsApp ඇණවුම්",
+          badge: "කොළඹ-11 (පිටකොටුව) & තෝප්පූර්",
+          heroTitle: "වේගවත් දුරකථන අලුත්වැඩියා සහ තොග අමතර කොටස්",
+          heroSub: "LCD/OLED සංදර්ශක, බැටරි සහ උපාංග සඳහා විශ්වාසදායක ස්ථානය. සිල්ලර සහ තොග ඇණවුම් සඳහා WhatsApp ඔස්සේ සම්බන්ධ වන්න.",
+          btnRepair: "අලුත්වැඩියා ඇස්තමේන්තුව",
+          btnCatalog: "අමතර කොටස් බලන්න",
+          catTitle: "අමතර කොටස් සහ මාදිලි සෙවීම",
+          searchPh: "මාදිලිය සොයන්න (උදා. iPhone 13, A54, Redmi)...",
+          fltAll: "සියල්ල", fltDisp: "Displays", fltBat: "Batteries", fltAcc: "Accessories",
+          repTitle: "ඉක්මන් අලුත්වැඩියා ඇස්තමේන්තුව",
+          namePh: "ඔබගේ නම", modelPh: "දුරකථන මාදිලිය (උදා. Samsung A54)", issuePh: "ගැටලුව (LCD / Battery / Charging)",
+          btnQuote: "WhatsApp මිල විමසන්න",
+          orderBtn: "WhatsApp ඇණවුම් කරන්න",
+          rateTxt: "නවතම මිල සඳහා WhatsApp කරන්න",
+          br1Title: "AHK GOLDEN MOBILE:", br1Addr: "1st Cross Street, Pettah, Colombo-11, Sri Lanka",
+          br2Title: "T-MOBILE:", br2Addr: "Bodhiraja Mawatha, Pettah / Main Street, T/Thoppur, Sri Lanka"
+        },
+        en: {
+          lang: "en",
+          navWa: "WhatsApp Order",
+          badge: "Colombo-11 (Pettah) & T/Thoppur",
+          heroTitle: "Fast Mobile Repair & Direct Wholesale Spare Parts",
+          heroSub: "Trusted source for LCD/OLED displays, batteries, and accessories. Contact via WhatsApp for retail and wholesale orders.",
+          btnRepair: "Request Repair Estimate",
+          btnCatalog: "Browse Spare Parts",
+          catTitle: "Spare Parts & Model Search",
+          searchPh: "Search model (e.g. iPhone 13, A54, Redmi)...",
+          fltAll: "All", fltDisp: "Displays", fltBat: "Batteries", fltAcc: "Accessories",
+          repTitle: "Quick Repair Estimate",
+          namePh: "Your Name", modelPh: "Phone Model (e.g. Samsung A54)", issuePh: "Issue (LCD / Battery / Charging)",
+          btnQuote: "Get Quote on WhatsApp",
+          orderBtn: "Order on WhatsApp",
+          rateTxt: "WhatsApp for Latest Rate",
+          br1Title: "AHK GOLDEN MOBILE:", br1Addr: "1st Cross Street, Pettah, Colombo-11, Sri Lanka",
+          br2Title: "T-MOBILE:", br2Addr: "Bodhiraja Mawatha, Pettah / Main Street, T/Thoppur, Sri Lanka"
+        }
+      };
+
+      const ITEMS = [
+        { name: "iPhone 13 Pro OLED Assembly", cat: "display", tag: "OLED / OEM" },
+        { name: "Samsung Galaxy A54 LCD/OLED", cat: "display", tag: "Display" },
+        { name: "Redmi Note 12 Display Assembly", cat: "display", tag: "Display" },
+        { name: "iPhone Original-Spec Battery", cat: "battery", tag: "Battery" },
+        { name: "67W Fast Charger & Cable", cat: "acc", tag: "Accessory" },
+        { name: "9H Tempered Glass & Back Cover", cat: "acc", tag: "Accessory" }
+      ];
+
+      let currentLang = "ta";
+      let currentCat = "all";
+
+      function renderItems() {
+        const t = TEXTS[currentLang];
+        const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+        const grid = document.getElementById("catalogGrid");
+        const filtered = ITEMS.filter(function (it) {
+          const catOk = currentCat === "all" || it.cat === currentCat;
+          const qOk = !q || it.name.toLowerCase().indexOf(q) !== -1 || it.tag.toLowerCase().indexOf(q) !== -1;
+          return catOk && qOk;
+        });
+
+        grid.innerHTML = filtered.map(function (it) {
+          const msg = encodeURIComponent("Order Inquiry (" + currentLang.toUpperCase() + "): " + it.name);
+          return (
+            '<article class="card">' +
+              '<div class="tag">' + it.tag + '</div>' +
+              '<h3>' + it.name + '</h3>' +
+              '<div class="price">' + t.rateTxt + '</div>' +
+              '<a class="btn btn-wa" href="' + WA_BASE + '&text=' + msg + '" target="_blank" rel="noopener">' + t.orderBtn + '</a>' +
+            '</article>'
+          );
+        }).join("") || '<p class="sub">No matching items.</p>';
       }
-    ];
 
-    let activeCategory = "all";
-    let currentLang = "ta";
+      function setLanguage(code) {
+        currentLang = TEXTS[code] ? code : "ta";
+        const t = TEXTS[currentLang];
+        document.documentElement.lang = t.lang;
 
-    const i18n = {
-      ta: {
-        lang: 'ta',
-        navWa: 'WhatsApp Order',
-        heroTitle: 'வேகமான <span>மொபைல் ரிப்பேர்</span> &amp; நேரடி <span>ஹோல்சேல் ஸ்பேர் பார்ட்ஸ்</span>',
-        heroSub: 'அனைத்து வகை மொபைல் LCD/OLED டிஸ்ப்ளேக்கள், பேட்டரிகள் மற்றும் அக்சஸரீஸ்களுக்கான நம்பகமான இடம். சில்லறை மற்றும் மொத்த விலை ஆர்டர்களுக்கு WhatsApp மூலம் தொடர்பு கொள்ளவும்.',
-        btnRepair: '🔧 ரிப்பேர் எஸ்டிமேட் கேட்க',
-        btnCatalog: '📦 ஸ்பேர் பார்ட்ஸ் பார்க்க',
-        trust: ['✅ Quality Tested Displays', '⚡ Same-Day Repair', '🚚 Islandwide Wholesale', '💳 Koko & Card Accepted'],
-        srvTitle: 'எங்கள் முக்கியச் சேவைகள்',
-        srvSub: 'சில்லறை வாடிக்கையாளர்கள் &amp; மொபைல் டெக்னீஷியன்களுக்கான சேவை',
-        srv1Title: 'Display & Screen Replacement',
-        srv1Desc: 'அனைத்து மாடல்களுக்கும் ஒரிஜினல் தரத்திலான LCD / OLED டிஸ்ப்ளே மாற்றம்.',
-        srv2Title: 'Battery & Accessories',
-        srv2Desc: 'பேட்டரிகள், டெம்பர்டு கிளாஸ், பேக் கவர்கள், சார்ஜர்கள் மற்றும் இயர்பட்ஸ்.',
-        srv3Title: 'Wholesale Supply (B2B)',
-        srv3Desc: 'கடைக்காரர்கள் மற்றும் டெக்னீஷியன்களுக்கு நேரடி மொத்த விலை சப்ளை.',
-        catTitle: 'ஸ்பேர் பார்ட்ஸ் &amp; அக்சஸரீஸ்',
-        catSub: 'மாடலைத் தேடி (Search) அல்லது வகையைத் தொட்டு WhatsApp-ல் விலை கேளுங்கள்',
-        searchPlaceholder: 'மாடல் தேடுங்கள் (e.g. iPhone 13 Pro, Samsung A54, Redmi Note 12)',
-        flt: ['அனைத்தும்', 'Displays', 'Batteries', 'Accessories'],
-        emptyText: 'இந்த மாடல் பட்டியலில் இல்லை. நேரடியாக WhatsApp-ல் கேளுங்கள் — ',
-        stock: 'In Stock',
-        rate: 'WhatsApp for Latest Rate',
-        orderBtn: 'Order on WhatsApp',
-        repTitle: 'விரைவான ரிப்பேர் எஸ்டிமேட்',
-        repSub: 'விவரங்களை நிரப்பி நேரடியாக WhatsApp-ல் விலை கேளுங்கள்',
-        lblName: 'உங்கள் பெயர்',
-        lblModel: 'போன் மாடல்',
-        lblIssue: 'பிரச்சனை / தேவை',
-        btnQuote: 'Send Quote on WhatsApp',
-        brTitle: 'எங்கள் கிளைகள்',
-        br1: 'Pettah, Colombo-11, Sri Lanka',
-        br2: 'T/Thoppur, Sri Lanka'
-      },
-      si: {
-        lang: 'si',
-        navWa: 'WhatsApp ඇණවුම්',
-        heroTitle: 'වේගවත් <span>ජංගම දුරකථන අලුත්වැඩියාව</span> &amp; <span>තොග අමතර කොටස්</span>',
-        heroSub: 'සියලුම LCD/OLED Displays, Batteries සහ Accessories සඳහා විශ්වාසදායක ස්ථානය. සිල්ලර සහ තොග මිල විස්තර සඳහා WhatsApp ඔස්සේ සම්බන්ධ වන්න.',
-        btnRepair: '🔧 අලුත්වැඩියා මිල ගණන්',
-        btnCatalog: '📦 අමතර කොටස් බලන්න',
-        trust: ['✅ පරීක්ෂා කළ Displays', '⚡ එදිනම අලුත්වැඩියාව', '🚚 දිවයින පුරා තොග', '💳 Koko & Card පහසුකම්'],
-        srvTitle: 'අපගේ ප්‍රධාන සේවා',
-        srvSub: 'පාරිභෝගිකයින් සහ කාර්මිකයින් සඳහා සම්පූර්ණ සේවාව',
-        srv1Title: 'Display & Screen Replacement',
-        srv1Desc: 'සියලුම මාදිලි සඳහා උසස් තත්ත්වයේ LCD / OLED Display මාරු කිරීම.',
-        srv2Title: 'Battery & Accessories',
-        srv2Desc: 'Batteries, Tempered Glass, Back Covers, Chargers සහ Earbuds.',
-        srv3Title: 'Wholesale Supply (B2B)',
-        srv3Desc: 'කඩ හිමියන් සහ කාර්මිකයින් සඳහා සෘජු තොග සැපයුම.',
-        catTitle: 'අමතර කොටස් &amp; Accessories',
-        catSub: 'මාදිලිය සොයන්න (Search) හෝ වර්ගය තෝරා WhatsApp මගින් මිල විමසන්න',
-        searchPlaceholder: 'මාදිලිය සොයන්න (e.g. iPhone 13 Pro, Samsung A54, Redmi Note 12)',
-        flt: ['සියල්ල', 'Displays', 'Batteries', 'Accessories'],
-        emptyText: 'මෙම මාදිලිය ලැයිස්තුවේ නැත. WhatsApp මගින් විමසන්න — ',
-        stock: 'තොග ඇත',
-        rate: 'මිල සඳහා WhatsApp කරන්න',
-        orderBtn: 'WhatsApp ඇණවුම් කරන්න',
-        repTitle: 'ඉක්මන් අලුත්වැඩියා ඇස්තමේන්තුව',
-        repSub: 'විස්තර ඇතුළත් කර WhatsApp හරහා මිල විමසන්න',
-        lblName: 'ඔබගේ නම',
-        lblModel: 'දුරකථන මාදිලිය',
-        lblIssue: 'ගැටලුව / අවශ්‍යතාවය',
-        btnQuote: 'WhatsApp මගින් යවන්න',
-        brTitle: 'අපගේ ශාඛා',
-        br1: 'Pettah, Colombo-11, ශ්‍රී ලංකාව',
-        br2: 'T/Thoppur, ශ්‍රී ලංකාව'
-      },
-      en: {
-        lang: 'en',
-        navWa: 'WhatsApp Order',
-        heroTitle: 'Fast <span>Mobile Repairs</span> &amp; Direct <span>Wholesale Spare Parts</span>',
-        heroSub: 'Trusted source for LCD/OLED displays, batteries, and accessories. Contact us on WhatsApp for retail and wholesale rates.',
-        btnRepair: '🔧 Book a Repair Quote',
-        btnCatalog: '📦 Browse Spare Parts',
-        trust: ['✅ Quality Tested Displays', '⚡ Same-Day Repair', '🚚 Islandwide Wholesale', '💳 Koko & Card Accepted'],
-        srvTitle: 'Our Core Services',
-        srvSub: 'Complete support for retail customers and repair technicians',
-        srv1Title: 'Display & Screen Replacement',
-        srv1Desc: 'LCD, OLED, Service Pack & OEM display replacements across major models.',
-        srv2Title: 'Battery & Accessories',
-        srv2Desc: 'Batteries, tempered glass, back covers, chargers, flex cables & earbuds.',
-        srv3Title: 'Wholesale Supply (B2B)',
-        srv3Desc: 'Direct wholesale spare parts supply for shops and technicians.',
-        catTitle: 'Spare Parts &amp; Accessories',
-        catSub: 'Search a phone model or filter by category to request WhatsApp rates',
-        searchPlaceholder: 'Search model (e.g. iPhone 13 Pro, Samsung A54, Redmi Note 12)',
-        flt: ['All', 'Displays', 'Batteries', 'Accessories'],
-        emptyText: 'Model not listed yet. Ask directly on WhatsApp — ',
-        stock: 'In Stock',
-        rate: 'WhatsApp for Latest Rate',
-        orderBtn: 'Order on WhatsApp',
-        repTitle: 'Quick Repair Estimate',
-        repSub: 'Fill in your details to request a quote on WhatsApp',
-        lblName: 'Your Name',
-        lblModel: 'Phone Model',
-        lblIssue: 'Issue / Requirement',
-        btnQuote: 'Send Quote on WhatsApp',
-        brTitle: 'Our Branches',
-        br1: 'Pettah, Colombo-11, Sri Lanka',
-        br2: 'T/Tho
+        document.querySelectorAll(".lang-btn").forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-lang") === currentLang);
+        });
+
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          const key = el.getAttribute("data-i18n");
+          if (t[key]) el.textContent = t[key];
+        });
+
+        document.getElementById("searchInput").placeholder = t.searchPh;
+        document.getElementById("custName").placeholder = t.namePh;
+        document.getElementById("phoneModel").placeholder = t.modelPh;
+        document.getElementById("issueText").placeholder = t.issuePh;
+
+        renderItems();
+      }
+
+      document.querySelectorAll(".lang-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          setLanguage(btn.getAttribute("data-lang"));
+        });
+      });
+
+      document.querySelectorAll(".flt-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          currentCat = btn.getAttribute("data-cat");
+          document.querySelectorAll(".flt-btn").forEach(function (b) {
+            b.classList.toggle("active", b === btn);
+          });
+          renderItems();
+        });
+      });
+
+      document.getElementById("searchInput").addEventListener("input", renderItems);
+
+      document.getElementById("quoteForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const name = document.getElementById("custName").value.trim();
+        const model = document.getElementById("phoneModel").value.trim();
+        const issue = document.getElementById("issueText").value.trim();
+        const msg = encodeURIComponent("Repair Estimate - Name: " + name + " | Model: " + model + " | Issue: " + issue);
+        window.open(WA_BASE + "&text=" + msg, "_blank", "noopener");
+      });
+
+      setLanguage("ta");
+    })();
+  </script>
+</body>
+</html>
