@@ -213,11 +213,19 @@
 
       const ITEMS = [
         { name: "iPhone 13 Pro OLED Assembly", cat: "display", tag: "OLED / OEM" },
-        { name: "Samsung Galaxy A54 LCD/OLED", cat: "display", tag: "Display" },
-        { name: "Redmi Note 12 Display Assembly", cat: "display", tag: "Display" },
-        { name: "iPhone Original-Spec Battery", cat: "battery", tag: "Battery" },
-        { name: "67W Fast Charger & Cable", cat: "acc", tag: "Accessory" },
-        { name: "9H Tempered Glass & Back Cover", cat: "acc", tag: "Accessory" }
+        { name: "iPhone 14 / 15 Pro Max OLED Assembly", cat: "display", tag: "OLED / OEM" },
+        { name: "Samsung Galaxy A54 / A34 LCD & OLED", cat: "display", tag: "Display" },
+        { name: "Samsung Galaxy S23 / S24 Ultra AMOLED", cat: "display", tag: "AMOLED" },
+        { name: "Redmi Note 12 / 13 Display Assembly", cat: "display", tag: "Display" },
+        { name: "OPPO / Vivo Mid-Range LCD Assembly", cat: "display", tag: "LCD / OEM" },
+        { name: "iPhone Original-Spec Battery (11–15 Series)", cat: "battery", tag: "Battery" },
+        { name: "Samsung & Redmi Fast-Charge Battery", cat: "battery", tag: "Battery" },
+        { name: "Charging Flex Board & Sub-PCB", cat: "acc", tag: "Spare Part" },
+        { name: "Power & Volume Button Ribbon", cat: "acc", tag: "Spare Part" },
+        { name: "SIM Card Tray (Dual / Nano)", cat: "acc", tag: "Spare Part" },
+        { name: "67W / 120W Fast Charger & Cable", cat: "acc", tag: "Accessory" },
+        { name: "ANC Handsfree & Wireless Earbuds", cat: "acc", tag: "Accessory" },
+        { name: "9H Tempered Glass & Shockproof Cover", cat: "acc", tag: "Accessory" }
       ];
 
       let currentLang = "ta";
@@ -234,7 +242,13 @@
         });
 
         grid.innerHTML = filtered.map(function (it) {
-          const msg = encodeURIComponent("Order Inquiry (" + currentLang.toUpperCase() + "): " + it.name);
+          const msg = encodeURIComponent(
+            "Wholesale / Retail Inquiry (" +
+            currentLang.toUpperCase() +
+            "): " +
+            it.name +
+            " - AHK GOLDEN MOBILE / T-MOBILE"
+          );
           return (
             '<article class="card">' +
               '<div class="tag">' + it.tag + '</div>' +
