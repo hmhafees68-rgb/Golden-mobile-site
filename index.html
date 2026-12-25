@@ -495,18 +495,23 @@
     setText('br2Addr', d.br2);
 
     renderCatalog();
-  }
-
-  window.setLang = function(code) { applyLangSwitch(code); };
-
-  document.querySelectorAll('.lang-btn').forEach((btn, idx) => {
-    const codes = ['ta', 'si', 'en'];
-    const code = btn.dataset.lang || codes[idx];
-    btn.addEventListener('click', (e) => {
-      e.preventDefault();
-      applyLangSwitch(code);
-    });
+  <script>
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('.lang-btn, [data-lang], [onclick*="setLang"]');
+    if (!btn) return;
+    var code = btn.getAttribute('data-lang');
+    if (!code) {
+      var txt = (btn.textContent || '').toLowerCase();
+      if (txt.indexOf('en') !== -1) code = 'en';
+      else if (txt.indexOf('සිං') !== -1 || txt.indexOf('si') !== -1) code = 'si';
+      else code = 'ta';
+    }
+    e.preventDefault();
+    if (typeof applyLangSwitch === 'function') applyLangSwitch(code);
+    else if (typeof setLang === 'function') setLang(code);
   });
+</script>
+  
 
   renderCatalog();
 </script>
